@@ -1,0 +1,26 @@
+name: service                                                               services:                                                                     user-service:                                                                 image: jhs7251/user-service:0.2.0                                           #network_mode: "host" # <- Eureka 에 등록되는 IP 를 EC2 Private DNS 로 >하기 위함
+    #ports:
+      #- "9002:9002"
+    expose:
+      - "9002"
+    environment:
+      - INSTANCE_IP=172.31.43.46
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://172.31.35.230:8761/eureka/
+      - SPRING_APPLICATION_NAME=user-service
+      - CPU_STRESS_NUMBER=500
+      - LOGGING_LEVEL_ROOT=INFO
+      - LOGGING_LEVEL_COM_EXAMPLE_USER_SERVICE=DEBUG # 사용자 패키지를 DEBUG로 설정
+      - LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=DEBUG  # Spring Web 관련 로그>를 상세히 보고 싶을 때 추가
+      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      - EUREKA_INSTANCE_IP_ADDRESS=172.31.43.46
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources: # https://docs.docker.com/compose/compose-file/compose-file-v3/#resources
+        limits:
+          cpus: '0.5'
+          memory: 300M
+        reservations:
+          cpus: '0.1'
+          memory: 250M
+                                   
